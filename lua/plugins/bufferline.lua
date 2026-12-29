@@ -22,10 +22,8 @@ return {
           separator = true,
         },
       },
-      custom_filter = function(buf_number, bufs)
-        return vim.tbl_filter(function(bufnr)
-          return vim.fn.bufname(bufnr) ~= ""
-        end, bufs)
+      custom_filter = function(buf_number)
+        return vim.fn.bufname(buf_number) ~= ""
       end,
       hover = {
         enabled = true,

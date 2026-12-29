@@ -70,7 +70,17 @@ return {
 							right_sep = " ",
 						},
 						{
-							provider = "lsp_client_names",
+							provider = function()
+								local clients = vim.lsp.get_clients({ bufnr = 0 })
+								if #clients == 0 then
+									return ""
+								end
+								local names = {}
+								for _, client in ipairs(clients) do
+									names[#names + 1] = client.name
+								end
+								return table.concat(names, " ") .. "  "
+							end,
 							hl = { fg = colors.green, bg = colors.bg },
 							left_sep = "",
 							right_sep = " ",
